@@ -1,0 +1,456 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-body: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  --color-void: #000000;
+  --color-slate-800: #151821;
+  --color-stellar: #F3F4F6;
+  --color-steel: #9CA3AF;
+  --color-cyan: #00F0FF;
+  --color-violet: #8A2BE2;
+}
+
+.theme-avantgarde {
+  --font-display: "Syne", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+}
+
+@theme {
+  --font-heading: var(--font-display);
+  --font-body: var(--font-body);
+  
+  --color-void: #000000;
+  --color-slate-800: #151821;
+  --color-stellar: #F3F4F6;
+  --color-steel: #9CA3AF;
+  --color-cyan: #00F0FF;
+  --color-violet: #8A2BE2;
+}
+
+body {
+  background-color: #000000;
+  color: #ffffff;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+}
+
+/* Global Font Transitioning for seamless premium feel */
+body, h1, h2, h3, h4, h5, h6, p, span, a, button, input, label, li, text {
+  transition: font-family 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              font-weight 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              letter-spacing 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              font-style 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Apply to ALL headings (h1, h2, h3, h4, h5, h6) */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  transition: font-family 0.3s ease;
+}
+
+/* DEFAULT: Heritage Luxury Typographic Defaults */
+h1 {
+  font-weight: 400;
+  font-size: clamp(3.0rem, 8vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-style: italic;
+}
+
+h2 {
+  font-weight: 400;
+  font-size: clamp(2.2rem, 5vw, 3.0rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-style: normal;
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: clamp(1.3rem, 3vw, 1.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  font-style: normal;
+}
+
+body, p, span, a, button, input, label, li {
+  font-family: var(--font-body);
+  font-weight: 400;
+}
+
+p {
+  line-height: 1.6;
+}
+
+.ui-label {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+/* OVERRIDES: Avant-Garde Minimalist System */
+.theme-avantgarde h1 {
+  font-weight: 800; /* Broad, heavy voice */
+  font-size: clamp(2.7rem, 7vw, 4.0rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-style: normal; /* Syne doesn't use italics for standard headers */
+}
+
+.theme-avantgarde h2 {
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-style: normal;
+}
+
+.theme-avantgarde h3 {
+  font-weight: 600;
+  font-size: clamp(1.2rem, 2.5vw, 1.35rem);
+  line-height: 1.3;
+  font-style: normal;
+}
+
+.theme-avantgarde p {
+  line-height: 1.55;
+}
+
+.theme-avantgarde .ui-label {
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+}
+
+/* ── Subtle glass — use on: navbar, nav pills, cards, badges, chips ── */
+.liquid-glass {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: none;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.15) 20%,
+    rgba(255, 255, 255, 0.00) 40%,
+    rgba(255, 255, 255, 0.00) 60%,
+    rgba(255, 255, 255, 0.15) 80%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* ── Strong glass — use on: primary CTA button only ── */
+.liquid-glass-strong {
+  background: rgba(255, 255, 255, 0.01);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(50px);
+  -webkit-backdrop-filter: blur(50px);
+  border: none;
+  box-shadow:
+    4px 4px 4px rgba(0, 0, 0, 0.05),
+    inset 0 1px 1px rgba(255, 255, 255, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.liquid-glass-strong::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.4px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.50) 0%,
+    rgba(255, 255, 255, 0.20) 20%,
+    rgba(255, 255, 255, 0.00) 40%,
+    rgba(255, 255, 255, 0.00) 60%,
+    rgba(255, 255, 255, 0.20) 80%,
+    rgba(255, 255, 255, 0.50) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box,
+                linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Main nav wrapper */
+nav, header, .navbar, .nav-wrapper, [role="navigation"] {
+  position: fixed;
+  top: 16px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;        /* px-8 */
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+@media (min-width: 1024px) {
+  nav, header, .navbar, .nav-wrapper, [role="navigation"] {
+    padding: 0 64px;      /* lg:px-16 */
+  }
+}
+
+/* Logo container — make it a glass circle */
+.nav-logo, .logo, nav .brand, nav a:first-child img {
+  width: 48px;
+  height: 48px;
+  border-radius: 9999px;   /* pill/circle */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+/* Center nav links container — glass pill */
+.nav-links, .nav-center, nav ul, nav .menu {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-radius: 9999px;
+  padding: 6px;
+}
+
+/* Individual nav links */
+.nav-links a, nav ul li a, nav .menu a, .nav-links button {
+  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.nav-links a:hover, nav ul li a:hover, .nav-links button:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Primary CTA button in nav — solid white pill */
+nav .cta-btn,
+nav .btn-primary,
+nav button.primary,
+nav a.btn {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  border-radius: 9999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.2s ease;
+}
+
+nav .cta-btn:hover,
+nav .btn-primary:hover {
+  opacity: 0.88;
+}
+
+/* Primary button — glass strong */
+.btn, button, [type="submit"], .cta {
+  border-radius: 9999px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #ffffff;
+  border: none;
+  transition: opacity 0.2s ease;
+}
+
+/* Secondary / text buttons */
+.btn-secondary, .btn-ghost, button.secondary {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  opacity: 0.75;
+}
+
+/* All cards, panels, boxes */
+.card, .panel, .box, .content-box, article, .feature-card, .stat-card {
+  border-radius: 20px;         /* rounded-[1.25rem] */
+  padding: 24px;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  color: #ffffff;
+}
+
+/* Card headings */
+.card h2, .card h3, .panel h2, .panel h3 {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.75rem, 4vw, 2.25rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: #ffffff;
+  margin-top: auto;            /* pushes title to bottom */
+}
+
+.theme-avantgarde .card h2, .theme-avantgarde .card h3, .theme-avantgarde .panel h2, .theme-avantgarde .panel h3 {
+  font-style: normal;
+  letter-spacing: -0.02em;
+}
+
+/* Card body text */
+.card p, .panel p, .box p {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.4;
+  max-width: 32ch;
+  margin-top: 12px;
+}
+
+/* Small tag / badge / chip */
+.badge, .tag, .chip, .pill {
+  border-radius: 9999px;
+  padding: 4px 12px;
+  font-size: 11px;
+  font-family: var(--font-body);
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Large number display cards */
+.stat-card, .metric-card, .number-card {
+  border-radius: 20px;
+  padding: 20px;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stat-card .number, .metric-card .value {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 2.25rem;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: #ffffff;
+}
+
+.theme-avantgarde .stat-card .number, .theme-avantgarde .metric-card .value {
+  font-style: normal;
+  font-weight: 700;
+}
+
+.stat-card .label, .metric-card .label {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 4px;
+}
+
+/* Large hero / section headings only */
+.hero-heading, .section-heading, .display-text, h1.headline {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  letter-spacing: -0.05em;
+  line-height: 0.85;
+  color: #ffffff;
+}
+
+.theme-avantgarde .hero-heading, 
+.theme-avantgarde .section-heading, 
+.theme-avantgarde .display-text, 
+.theme-avantgarde h1.headline {
+  font-style: normal;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+/* Subheading / descriptor text */
+.subheading, .hero-sub, .section-sub {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: clamp(14px, 2vw, 16px);
+  color: #ffffff;
+  line-height: 1.5;
+  max-width: 56ch;
+}
+
+::selection {
+  background: rgba(0, 240, 255, 0.25);
+  color: #fff;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-slate-800);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-cyan);
+}
+
+/* No section overlay so the background lines flow seamlessly */
+section:first-of-type {
+  position: relative;
+  overflow: visible !important;
+}

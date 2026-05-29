@@ -1,0 +1,8 @@
+{
+  "name": "Remix: MXYANK Portfolio",
+  "description": "Cinematic Liquid-Glass Document and Real Estate Portfolio",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
